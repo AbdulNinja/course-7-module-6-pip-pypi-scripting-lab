@@ -1,0 +1,29 @@
+{
+    "tasks": [
+        {
+            "id": 1,
+            "user": "Abdul",
+            "title": "Learn Python",
+            "completed": true
+        },
+        {
+            "id": 2,
+            "user": "Abdul",
+            "title": "Learn Python",
+            "completed": false
+        },
+        {
+            "id": 3,
+            "user": "Abdul",
+            "title": "Learn Django",
+            "completed": false
+        },
+        {
+            "id": 4,
+            "user": "Abdul",
+            "title": "Learn Django",
+            "completed": false
+        }
+    ],
+    "next_id": 5
+}

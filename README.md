@@ -1,148 +1,125 @@
+# Python Automation & Task Management CLI
 
-# Module Lab: Automating Python Projects with Pip, PyPi & Scripting
+## Project Overview
 
-## Learning Goals
+This project is a lightweight Python automation tool that demonstrates Python scripting, package management, Object-Oriented Programming (OOP), command-line interfaces, and external API integration.
 
-- Automate Python tasks using command-line scripts.
-- Use pip to install and manage external packages.
-- Write modular Python scripts with clean entry points.
-- Track dependencies using a requirements.txt file.
-- Generate structured outputs using file I/O techniques.
+It includes a task management CLI that allows users to add tasks, mark tasks as complete, and view their tasks directly from the terminal.
 
-## Introduction
+The project also includes a log-generation script that writes log entries to a dated text file and an API integration using the `requests` package.
 
-In this lab, you will build a **Python automation tool** that uses pip-installed packages and scriptable logic to automate a real-world task. Your script will:
+## Features
 
-- Use pip to install third-party packages (e.g., `requests`).
-- Fetch or process external data.
-- Write structured output to a local file.
-- Track all dependencies in `requirements.txt` for reproducibility.
+- Add tasks for individual users.
+- Mark tasks as completed.
+- View tasks belonging to a specific user.
+- Store tasks persistently using JSON.
+- Generate dated log files automatically.
+- Fetch data from an external API.
+- Manage project dependencies using pip and requirements.txt.
+- Automated testing using pytest.
 
-This lab emphasizes automation, scripting practices, and environment management using the standard Python ecosystem.
+## Technologies Used
 
-## Setup Instructions
+- Python
+- Object-Oriented Programming (OOP)
+- argparse
+- JSON
+- Requests
+- pytest
+- pip and PyPI
 
-### Fork and Clone the Repository
+## Project Structure
 
-1. Go to the provided GitHub repository link.
-2. Fork the repository to your GitHub account.
-3. Clone the forked repository to your local machine using:
-
-```bash
-git clone <repo-url>
-cd module-lab-pip-pypi-scripting
+```text
+.
+├── main.py
+├── requirements.txt
+├── pytest.ini
+├── tasks.json
+├── README.md
+├── lib/
+│   ├── __init__.py
+│   ├── task_manager.py
+│   └── generate_log.py
+└── testing/
+    ├── __init__.py
+    ├── test_generate_log.py
+    └── test_task_manager.py
 ```
 
-### Install Python and pip
+## Installation
 
-Ensure Python and pip are installed:
-
-```bash
-python --version
-pip --version
-```
-
-Optionally, create a virtual environment:
+Clone the repository:
 
 ```bash
-python -m venv venv
-source venv/bin/activate  # macOS/Linux
-venv\Scripts\activate   # Windows
+git clone https://github.com/AbdulNinja/course-7-module-6-pip-pypi-scripting-lab
+cd course-7-module-6-pip-pypi-scripting-lab
 ```
 
-Install any required dependencies:
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Tasks
+## Usage
 
-### Task 1: Define the Problem
-
-Your goal is to create a **Python script** that automates a small task:
-
-- Uses one or more pip-installed packages (e.g., `requests`, `pandas`, `rich`)
-- Outputs data to a `.txt` or `.csv` file using File I/O
-- Logs or prints messages to confirm behavior
-- Is executable from the command line
-- Records dependencies in `requirements.txt`
-
----
-
-### Task 2: Determine the Design
-
-You will implement a script with the following design principles:
-
-- Use `pip` to install packages
-- Import modules inside a Python script
-- Wrap logic in `if __name__ == "__main__"` to support reusability
-- Structure output files with filenames that include timestamps
-- Track dependencies using `pip freeze > requirements.txt`
-
----
-
-### Task 3: Develop and Run Your Script
-
-#### Step 1: Create a script called `generate_log.py`
-
-```python
-from datetime import datetime
-
-log_data = ["User logged in", "User updated profile", "Report exported"]
-filename = f"log_{datetime.now().strftime('%Y%m%d')}.txt"
-
-with open(filename, "w") as file:
-    for entry in log_data:
-        file.write(f"{entry}\n")
-
-print(f"Log written to {filename}")
-```
-
-#### Step 2: Add an API integration using `requests`
-
-```python
-import requests
-
-def fetch_data():
-    response = requests.get("https://jsonplaceholder.typicode.com/posts/1")
-    if response.status_code == 200:
-        return response.json()
-    return {}
-
-if __name__ == "__main__":
-    post = fetch_data()
-    print("Fetched Post Title:", post.get("title", "No title found"))
-```
-
-#### Step 3: Track your dependencies
-
-After installing any packages with `pip install ...`, run:
+### Add a task
 
 ```bash
-pip freeze > requirements.txt
+python main.py add-task --user Abdul --title "Learn Python"
 ```
 
----
+### Complete a task
 
-## Best Practices
+```bash
+python main.py complete-task --user Abdul --task-id 1
+```
 
-- Use clear function names (`fetch_data`, `write_log`) for clarity.
-- Always check file write success with print or logging statements.
-- Avoid hardcoding data—use variables and functions where appropriate.
-- Use virtual environments to isolate dependencies.
-- Wrap script logic in `if __name__ == "__main__"` for script reusability.
+### List tasks
 
----
+```bash
+python main.py list-tasks --user Abdul
+```
 
-## Conclusion
+## Log Generation and API Integration
 
-After completing this lab, you will:
+Run the log-generation script:
 
-✅ Automate tasks with Python scripting  
-✅ Use external packages from PyPi with pip  
-✅ Track project dependencies with `requirements.txt`  
-✅ Generate structured output files from your script  
-✅ Structure projects for portability and collaboration
+```bash
+python lib/generate_log.py
+```
 
-These scripting and packaging skills are essential for building automation tools and working in modern Python development workflows.
+The script fetches a post from JSONPlaceholder and generates a dated log file containing sample activity entries.
+
+## Running Tests
+
+Run the automated test suite:
+
+```bash
+pytest -v
+```
+
+## Data Storage
+
+Tasks are stored locally in a JSON file named `tasks.json`. This allows task information to persist between separate CLI executions.
+
+## API Integration
+
+The project uses JSONPlaceholder to retrieve sample post data through the Python `requests` package.
+
+API endpoint:
+
+https://jsonplaceholder.typicode.com/posts/1
+
+## Author
+
+Abdullahi Siyad Ahmed
